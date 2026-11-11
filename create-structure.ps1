@@ -38,9 +38,9 @@ $files = @(
     "README.md"
 )
 
-foreach ($file in $files) {
-    if (-not (Test-Path $file)) {
-        New-Item -ItemType File -Path $file | Out-Null
+foreach ($file in $files) {#Duyệt lần lượt từng file trong danh sách
+    if (-not (Test-Path $file)) { #kiểm tra sự tồn tại của file trước khi tạo để không bị ghi đè
+        New-Item -ItemType File -Path $file | Out-Null #	Tạo file mới , 	Không hiển thị kết quả tạo file ra Terminal
     }
 }
 
