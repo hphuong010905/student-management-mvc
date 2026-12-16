@@ -11,8 +11,6 @@
             ?>
         </h4>
         <?php if ($_SESSION['user']['role'] === 'admin'): ?>
-            <a href="index.php?action=majors" class="btn btn-primary">Quản lý ngành</a>
-            <a href="index.php?action=classes" class="btn btn-primary">Quản lý lớp</a>
             <a href="index.php?action=student-create" class="btn btn-success">+ Thêm sinh viên</a>
         <?php endif; ?>
     </div>

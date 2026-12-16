@@ -22,6 +22,11 @@ class Router {
         $this->addRoute('major-create', 'MajorController', 'create');
         $this->addRoute('major-edit',   'MajorController', 'edit');
         $this->addRoute('major-delete', 'MajorController', 'delete');
+        // --- Nhóm Quản lý Người dùng ---
+        $this->addRoute('users', 'UserController', 'index');
+        $this->addRoute('user-create', 'UserController', 'create');
+        $this->addRoute('user-edit', 'UserController', 'edit');
+        $this->addRoute('user-delete', 'UserController', 'delete');
     }
     private function addRoute($action, $controller, $method) {
         $this->routes[$action] = [

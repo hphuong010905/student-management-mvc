@@ -11,12 +11,24 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php?action=students">QLSV MVC</a>
-        <div class="d-flex align-items-center text-white">
-            <?php if (isset($_SESSION['user'])): ?>
-                <span class="me-3">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
-                <a href="index.php?action=logout" class="btn btn-danger btn-sm">Đăng xuất</a>
-            <?php endif; ?>
-        </div>
+        <?php if (isset($_SESSION['user'])): ?>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a href="index.php?action=majors" class="nav-link text-white">Quản lý ngành</a></li>
+                        <li class="nav-item"><a href="index.php?action=classes" class="nav-link text-white">Quản lý lớp</a></li>
+                        <li class="nav-item"><a href="index.php?action=users" class="nav-link text-white">Quản lý người dùng</a></li>
+                    </ul>
+                <?php endif; ?>
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-auto text-white">
+                    <span>Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
+                    <a href="index.php?action=logout" class="btn btn-danger btn-sm">Đăng xuất</a>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 </nav>
 <div class="container mb-5">
