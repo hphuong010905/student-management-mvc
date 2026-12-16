@@ -26,4 +26,55 @@ class ClassModel {
         $stmt->execute();
         return $stmt->fetch();
     }
+    public function create($class_code, $class_name, $major_code) {
+        $pdo = $this->db->getConnection();
+        $sql = "INSERT INTO classes
+                (class_code, class_name, major_code)
+                VALUES
+                (:class_code, :class_name, :major_code)";
+        $stmt = $pdo->prepare($sql);
+        return $stmt->execute([
+            ':class_code' => $class_code,
+            ':class_name' => $class_name,
+            ':major_code' => $major_code
+        ]);
+    }
+
+    public function update($class_code, $class_name, $major_code) {
+        $pdo = $this->db->getConnection();
+        $sql = "UPDATE classes
+                SET class_name = :class_name,
+                    major_code = :major_code
+                WHERE class_code = :class_code";
+        $stmt = $pdo->prepare($sql);
+        return $stmt->execute([
+            ':class_code' => $class_code,
+            ':class_name' => $class_name,
+            ':major_code' => $major_code
+        ]);
+    }
+
+    public function delete($class_code) {
+        $pdo = $this->db->getConnection();
+        $stmt = $pdo->prepare(
+            "DELETE FROM classes
+             WHERE class_code = :class_code"
+        );
+        return $stmt->execute([
+            ':class_code' => $class_code
+        ]);
+    }
+
+    public function countStudents($class_code) {
+        $pdo = $this->db->getConnection();
+        $stmt = $pdo->prepare(
+            "SELECT COUNT(*)
+             FROM students
+             WHERE class_code = :class_code"
+        );
+        $stmt->execute([
+            ':class_code' => $class_code
+        ]);
+        return (int)$stmt->fetchColumn();
+    }
 }
